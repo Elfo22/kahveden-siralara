@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12263E">
+<title>Kahveden Sıralara | 3 soruluk anket</title>
+<style>
+@font-face{font-family:Jost;src:url(jost.ttf);font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,"Century Gothic",Futura,sans-serif;background:#F7F1E6;color:#12263E;min-height:100vh;display:flex;flex-direction:column;font-size:18px;line-height:1.45}
+header{background:#12263E;color:#F7F1E6;text-align:center;padding:28px 20px 30px}
+header img{width:130px;height:auto;display:block;margin:0 auto 20px}
+h1{font-weight:500;font-size:30px;letter-spacing:.1em;line-height:1.2}
+header p{color:#E6D8C0;margin-top:8px}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:28px 20px 36px}
+.adim{color:#9A5F2A;font-weight:600;margin-bottom:8px}
+h2{font-weight:500;font-size:23px;line-height:1.35;margin-bottom:20px}
+h2:focus{outline:none}
+.sec{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.sec.bes{grid-template-columns:repeat(5,1fr);gap:8px}
+button{font:inherit;font-weight:500;color:#12263E;background:#fff;border:2px solid #E6D8C0;border-radius:12px;min-height:58px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#BE8042;outline:none}
+.uc{display:flex;justify-content:space-between;color:#5b6472;font-size:15px;margin-top:8px}
+.kod{background:#12263E;color:#F7F1E6;border-radius:16px;text-align:center;padding:26px 18px;margin:20px 0}
+.kod b{display:block;font-size:40px;font-weight:600;letter-spacing:.12em;color:#E2B67C;margin:4px 0}
+.kod small{color:#E6D8C0;font-size:15px}
+.geri{background:none;border:0;min-height:44px;margin-top:18px;color:#9A5F2A;text-decoration:underline;padding:0}
+footer{background:#E6D8C0;text-align:center;font-size:15px;padding:16px 20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="Caffè Nero" width="260" height="97">
+<h1>KAHVEDEN SIRALARA</h1>
+<p>Kahvenizdeki süt, bir çocuğun sırası olacak.</p>
+</header>
+<main aria-live="polite">
+<section id="soru">
+<p class="adim" id="adim"></p>
+<h2 id="metin" tabindex="-1"></h2>
+<div class="sec" id="sec"></div>
+<div class="uc" id="uc" hidden><span>1: Hiç güvenmem</span><span>5: Çok güvenirim</span></div>
+<button class="geri" id="geri" hidden>Önceki soru</button>
+</section>
+<section id="son" hidden>
+<h2 id="tesekkur" tabindex="-1">Teşekkürler! Kahvenizde %10 indirim kazandınız.</h2>
+<div class="kod">Kodunuz<b>SIRA10</b><small>Örnek koddur, kasada geçmez.</small></div>
+<p>Süt kutuları şubede ayrılıyor, levhaya dönüşüyor ve bir devlet okuluna sıra olarak gidiyor. Kampanya böyle işleyecek.</p>
+<button class="geri" id="bastan">Baştan başla</button>
+</section>
+</main>
+<footer>Bu sayfa bir öğrenci projesidir, gerçek bir kampanya değildir. Cevaplarınız kaydedilmez.</footer>
+<script>
+var S=[["Caffè Nero’da boşalan süt kutularından okul sırası yapıldığını duydunuz mu?",["Evet","Hayır"]],
+["Bir markanın bu tür bir projesinin gerçekten sonuca ulaştığına ne kadar güvenirsiniz?",["1","2","3","4","5"]],
+["Caffè Nero’ya genel olarak ne kadar güveniyorsunuz?",["1","2","3","4","5"]]],n=0;
+function $(i){return document.getElementById(i)}
+function goster(odak){
+ var bitti=n>=S.length;$("soru").hidden=bitti;$("son").hidden=!bitti;
+ if(bitti){$("tesekkur").focus();return}
+ $("adim").textContent="Soru "+(n+1)+" / "+S.length;$("metin").textContent=S[n][0];
+ var bes=S[n][1].length==5;$("sec").className="sec"+(bes?" bes":"");$("uc").hidden=!bes;$("geri").hidden=n==0;
+ $("sec").textContent="";
+ S[n][1].forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){n++;goster(1)};$("sec").appendChild(b)});
+ if(odak)$("metin").focus();
+}
+$("geri").onclick=function(){n--;goster(1)};$("bastan").onclick=function(){n=0;goster(1)};goster();
+</script>
+</body>
+</html>
