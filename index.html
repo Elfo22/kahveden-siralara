@@ -10,10 +10,10 @@
 @font-face{font-family:Jost;src:url(jost.ttf);font-weight:300 700;font-display:swap}
 *{box-sizing:border-box;margin:0}
 body{font-family:Jost,"Century Gothic",Futura,sans-serif;background:#F7F1E6;color:#12263E;min-height:100vh;display:flex;flex-direction:column;font-size:18px;line-height:1.45}
-header{background:#12263E;color:#F7F1E6;text-align:center;padding:28px 20px 30px}
+header{background:linear-gradient(rgba(18,38,62,.82),rgba(18,38,62,.72)),url(kapak.jpg) center/cover #12263E;color:#F7F1E6;text-align:center;padding:36px 20px 40px}
 header img{width:130px;height:auto;display:block;margin:0 auto 20px}
 h1{font-weight:500;font-size:30px;letter-spacing:.1em;line-height:1.2}
-header p{color:#E6D8C0;margin-top:8px}
+header p{color:#F7F1E6;margin-top:10px}
 main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:28px 20px 36px}
 .adim{color:#9A5F2A;font-weight:600;margin-bottom:8px}
 h2{font-weight:500;font-size:23px;line-height:1.35;margin-bottom:20px}
@@ -28,6 +28,17 @@ button:hover,button:focus-visible{border-color:#BE8042;outline:none}
 .kod small{color:#E6D8C0;font-size:15px}
 .geri{background:none;border:0;min-height:44px;margin-top:18px;color:#9A5F2A;text-decoration:underline;padding:0}
 footer{background:#E6D8C0;text-align:center;font-size:15px;padding:16px 20px}
+.yol{background:#12263E;color:#F7F1E6;padding:36px 20px 40px}
+.yol>div,.say>div{max-width:520px;margin:0 auto}
+.yol h2,.say h2{margin-bottom:18px}
+ol{list-style:none;padding:0;counter-reset:a}
+ol li{counter-increment:a;position:relative;padding:0 0 22px 56px;color:#E6D8C0}
+ol li:last-child{padding-bottom:0}
+ol li:before{content:counter(a);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#BE8042;color:#12263E;font-weight:600;display:grid;place-items:center}
+ol b{display:block;color:#F7F1E6;font-weight:500;font-size:20px;line-height:36px}
+.say{padding:36px 20px 40px}
+dl div{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid #E6D8C0}
+dt{order:2}dd{flex:0 0 120px;font-size:28px;font-weight:500;color:#9A5F2A;line-height:1.1}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -48,10 +59,26 @@ footer{background:#E6D8C0;text-align:center;font-size:15px;padding:16px 20px}
 <section id="son" hidden>
 <h2 id="tesekkur" tabindex="-1">Teşekkürler! Kahvenizde %10 indirim kazandınız.</h2>
 <div class="kod">Kodunuz<b>SIRA10</b><small>Örnek koddur, kasada geçmez.</small></div>
-<p>Süt kutuları şubede ayrılıyor, levhaya dönüşüyor ve bir devlet okuluna sıra olarak gidiyor. Kampanya böyle işleyecek.</p>
 <button class="geri" id="bastan">Baştan başla</button>
 </section>
 </main>
+<section class="yol"><div>
+<h2>Kutunun yolculuğu</h2>
+<ol>
+<li><b>Şube</b>Baristamız boş süt kutusunu çalkalıyor, kurutuyor ve katlıyor.</li>
+<li><b>Toplama</b>Lisanslı firma kutuları her hafta şubeden alıyor.</li>
+<li><b>Levha</b>Kutular Afyon’da sıcak preste eko levhaya dönüşüyor.</li>
+<li><b>Sıra</b>Levhalar standartlara uygun okul sırası oluyor.</li>
+<li><b>Okul</b>Sıralar bir devlet okulunun sınıfına kuruluyor.</li>
+</ol></div></section>
+<section class="say"><div>
+<h2>Pilot dönem hedefimiz</h2>
+<dl>
+<div><dt>pilot şube, İstanbul</dt><dd>5</dd></div>
+<div><dt>süt kutusu, şube başına günde ortalama</dt><dd>55</dd></div>
+<div><dt>sıra, ilk sınıfa</dt><dd>13</dd></div>
+<div><dt>2027, ilk teslim</dt><dd>4 Haziran</dd></div>
+</dl></div></section>
 <footer>Bu sayfa bir öğrenci projesidir, gerçek bir kampanya değildir. Cevaplarınız kaydedilmez.</footer>
 <script>
 var S=[["Caffè Nero’da boşalan süt kutularından okul sırası yapıldığını duydunuz mu?",["Evet","Hayır"]],
